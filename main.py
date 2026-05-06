@@ -1,31 +1,35 @@
+#BLINK is a pico test, uncomment to test if pico works, comment again after end test, to not make infinite loop
+#import BLINK
 from machine import Pin, ADC
-import neopixel, time
+import time, neopixel
 
-num_leds = 60
-pin = 3
-np = neopixel.NeoPixel(Pin(pin), num_leds)
+#neopixel
+num_of_leds = 60
+np = neopixel.NeoPixel(Pin(3), num_of_leds)
 
 #joystick
 x = ADC(26)
 y = ADC(27)
 
-while True:
-    for i in range(num_leds):
-        np[i] = (125, 0, 0 )
-    for i in range(10, num_leds):
-        np[i] = (0, 125, 0)
-    
-    np.write()
-    time.sleep(1)
-    
-    for i in range(num_leds):
-        np[i] = (0, 125, 0 )
-    for i in range(10, num_leds):
-        np[i] = (125, 0, 0)
+def readJoyStick():
+    return x.read_u16(), y.read_u16()
 
+def JoyStickColorControl():
+    x_val, y_val = readJoyStick()
+
+    
+    r = x_val // 200
+    g = y_val // 200
+    b = 0
+    
+
+    
+    print("x = ", r, "y = ", g, "knap = ", b)
+
+    for i in range(num_of_leds):
+        np[i] = (r, g, b)
     np.write()
-    time.sleep(1)
-    
-    print(x.read_u16(), y.read_u16())
-    time.sleep(1)
-    
+
+while True:
+    JoyStickColorControl()
+    time.sleep(0.1)
