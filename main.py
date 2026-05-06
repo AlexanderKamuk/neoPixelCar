@@ -11,18 +11,22 @@ np = neopixel.NeoPixel(Pin(3), num_of_leds)
 x = ADC(26)
 y = ADC(27)
 
+#rgb initial values:
+
+
+
 def readJoyStick():
     return x.read_u16(), y.read_u16()
 
 def JoyStickColorControl():
     x_val, y_val = readJoyStick()
 
-    
-    r = x_val // 200
-    g = y_val // 200
+    r = x_val // 256
+    g = y_val // 256
     b = 0
-    
 
+    if r > 170 or g > 170:
+        b += 1
     
     print("x = ", r, "y = ", g, "knap = ", b)
 
@@ -32,4 +36,4 @@ def JoyStickColorControl():
 
 while True:
     JoyStickColorControl()
-    time.sleep(0.1)
+    time.sleep(0.5)
