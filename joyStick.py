@@ -12,48 +12,67 @@ x = ADC(26)
 y = ADC(27)
 
 #rgb initial values:
-
+r = 0
+g = 0
+b = 0
 
 
 def readJoyStick():
     return x.read_u16(), y.read_u16()
-r = 0;
-g = 0;
-b = 0;
-while True:
+ 
+
+def colorControl():
+    global r, g, b
+
     x_val, y_val = readJoyStick()
 
     red = x_val // 256
     green = y_val // 256
 
+    #red
     if red > 180 and red < 195:
         r += 2
     if red > 150 and red < 180:
         r += 1
     
+    #greem
     if green > 180 and green < 195:
         g += 2
     if green > 150 and green < 180:
         g += 1
     
+    #blue
     if red < 120 and red > 100:
         b += 1
     if red < 100:
         b += 2
+    
+    #fade out
     if green < 120 and green > 100:
         r -= 1
         g -= 1
         b -= 1
     if green < 100:
-        r -= 4
-        g -= 4
-        b -= 4
+        r -= 2
+        g -= 2
+        b -= 2
+    
+    #safe for rgb to not go under 0
     if r < 0:
         r = 0
     if g < 0:
         g = 0
     if b < 0:
         b = 0
+    
+    if r > 255:
+        r = 255
+    if g > 255:
+        g = 255
+    if b > 255:
+        b = 255
+
+    #turn of with button
     if red == 255:
         r = 0
         g = 0
@@ -66,4 +85,3 @@ while True:
     for i in range(num_of_leds):
         np[i] = (r, g, b)
     np.write()
-    time.sleep(0.1)
