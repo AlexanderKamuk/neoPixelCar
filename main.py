@@ -18,12 +18,15 @@ while True:
 
         while button.value() == 0:
             pass
+    
+    if mode == 0:
+        joyStick.stop()
 
     if mode == 1:
         joyStick.colorControl()
         time.sleep(0.1)
     
-    if mode > 3:
+    if mode >= 2:
         mode = 0
         print("mode = ", mode)
 

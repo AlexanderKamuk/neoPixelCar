@@ -5,7 +5,13 @@ import time, neopixel
 
 #neopixel
 num_of_leds = 60
-np = neopixel.NeoPixel(Pin(3), num_of_leds)
+
+npStrips = [
+    neopixel.NeoPixel(Pin(3), num_of_leds),
+    neopixel.NeoPixel(Pin(12), num_of_leds),
+    neopixel.NeoPixel(Pin(19), num_of_leds),
+    neopixel.NeoPixel(Pin(28), num_of_leds)
+] 
 
 #joystick
 x = ADC(26)
@@ -19,6 +25,13 @@ b = 0
 
 def readJoyStick():
     return x.read_u16(), y.read_u16()
+
+def stop():
+    global r, g, b
+    for strip in npStrips:
+        for i in range(num_of_leds):
+            strip[i] = (0, 0, 0)
+        strip.write()
  
 
 def colorControl():
@@ -57,7 +70,7 @@ def colorControl():
         g -= 2
         b -= 2
     
-    #safe for rgb to not go under 0
+    #safe for r, g, b to not go under 0
     if r < 0:
         r = 0
     if g < 0:
@@ -65,6 +78,7 @@ def colorControl():
     if b < 0:
         b = 0
     
+    #limit for r, g, b
     if r > 255:
         r = 255
     if g > 255:
@@ -82,6 +96,7 @@ def colorControl():
     print("xval = ", red, "yval = ", green)
     print("r = ", r, "g = ", g, "b = ", b)
 
-    for i in range(num_of_leds):
-        np[i] = (r, g, b)
-    np.write()
+    for strip in npStrips:
+        for i in range(num_of_leds):
+            strip[i] = (r, g, b)
+        strip.write()
