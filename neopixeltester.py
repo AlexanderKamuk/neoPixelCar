@@ -2,7 +2,7 @@ from machine import Pin, ADC
 import neopixel, time
 
 num_leds = 60
-pin = 12
+pin = 19
 np = neopixel.NeoPixel(Pin(pin), num_leds)
 
 #joystick
