@@ -29,8 +29,20 @@ while True:
     if mode == 2:
         RGB.rgbBlink()
         print("mode: ", mode)
+    
+    if mode == 3:
+        RGB.R()
+        print("mode: ", mode)
+    
+    if mode == 4:
+        RGB.G()
+        print("mode: ", mode)
+    
+    if mode == 5: 
+        RGB.B()
+        print("mode: ", mode)
 
-    if mode >= 3:
+    if mode >= 6:
         mode = 0
         print("mode = ", mode)
     
